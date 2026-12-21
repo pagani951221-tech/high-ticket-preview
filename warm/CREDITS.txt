@@ -6,3 +6,4 @@ aligner: https://images.unsplash.com/photo-1609840114035-3c981b782dfe
 xray: https://images.unsplash.com/photo-1588776814546-1ffcf47267a5
 brush: https://images.unsplash.com/photo-1607613009820-a29f7bb81c04
 hall: https://images.unsplash.com/photo-1445527815219-ecbfec67492e
+標題字體：悠哉字體 Yozai（LXGW，SIL Open Font License 1.1），依授權改名為 Warmhouse Hand 並只保留本頁用到的字；授權全文見 fonts/OFL.txt。
