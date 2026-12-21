@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-luxe="anxin" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>安馨養生月子餐 台中店｜三十天，好好吃飯（示範網站）</title>
+<meta name="description" content="安馨養生月子餐台中店示範網站：輸入預產期，排出三十天的送餐日曆。台中市潭子區中山路二段 22 巷 22 號。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/bowl.webp">
+<style>
+:root{--bg:#E6ECE3;--paper:#F5F7F1;--cel:#BFD0C3;--cel-d:#8FAA98;--ink:#202B25;--soft:#4B5A51;--line:#C9D4C8;--red:#A8341B;--ginger:#E5C27B;--kai:"LXGW WenKai TC",serif;--sans:"Noto Sans TC",system-ui,sans-serif;--out:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.85 var(--sans);letter-spacing:.02em;text-autospace:normal;overflow-x:clip}
+h1,h2,h3{font-family:var(--kai);font-weight:700;line-height:1.28;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,76px)}
+a{color:inherit}img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color 150ms,transform 100ms}
+.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{background:#8B2712}}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(hover:hover){.btn.ghost:hover{background:var(--ink);color:#fff}}
+.skip{position:fixed;left:12px;top:-80px;z-index:50;background:var(--ink);color:#fff;padding:12px 18px}.skip:focus{top:12px}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px var(--gut);pointer-events:none}
+header>*{pointer-events:auto}
+.brand{font:700 21px/44px var(--kai);text-decoration:none;background:color-mix(in srgb,var(--paper) 92%,transparent);border-radius:99px;padding:4px 20px;margin-left:-8px}
+header nav{display:flex;gap:6px;background:color-mix(in srgb,var(--paper) 92%,transparent);border-radius:99px;padding:4px}
+header nav a{font-size:15px;font-weight:500;line-height:44px;padding:0 18px;border-radius:99px;text-decoration:none}
+header nav a:last-child{background:var(--ink);color:#fff}
+@media(max-width:640px){header nav a:not(:last-child){display:none}}
+
+/* 餐桌：從正上方往下看 */
+.table{height:520vh;view-timeline:--t block}
+.top{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:radial-gradient(90vmax 70vmax at 22% 8%,#F3F6EF 0,transparent 62%),var(--bg)}
+.grain{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(84,110,94,.06) 11px 12px),repeating-linear-gradient(0deg,transparent 0 13px,rgba(84,110,94,.05) 13px 14px)}
+.hero{position:absolute;inset:0;z-index:5;padding:clamp(84px,12vh,130px) var(--gut) clamp(24px,4vh,44px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.hero>*{pointer-events:auto}
+h1{font-size:clamp(50px,11.2vw,176px);line-height:1.08;letter-spacing:0}
+h1 span{display:block}h1 span:last-child{text-align:right}
+.hero .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero p{max-width:19em;font-size:18px;font-weight:500}
+.set{--d:min(62vh,44vw);position:absolute;left:50%;top:50%;width:0;height:0}
+.dish{position:absolute;width:var(--s);height:var(--s);left:calc(var(--x) - var(--s)/2);top:calc(var(--y) - var(--s)/2);border-radius:50%}
+.main{--s:var(--d);--x:0px;--y:0px}
+.main img,.lid{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.main::before,.small::before{content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:0 calc(var(--s)*.06) calc(var(--s)*.14) calc(var(--s)*.02) rgba(32,48,38,.34)}
+.lid{z-index:3;background:radial-gradient(circle at 36% 30%,#F3F8F2 0,#D3E0D5 26%,#AFC4B5 62%,#8FAA98 100%);box-shadow:inset 0 0 0 calc(var(--s)*.012) #DDE8DE,inset 0 0 0 calc(var(--s)*.05) rgba(255,255,255,.16),0 calc(var(--s)*.05) calc(var(--s)*.12) rgba(32,48,38,.28)}
+.lid::before{content:"";position:absolute;inset:17%;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.5),inset 0 0 0 1.5px rgba(80,110,92,.22)}
+.lid::after{content:"";position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#FBFDFA,#C6D6C9 55%,#8DA896);box-shadow:0 calc(var(--s)*.03) calc(var(--s)*.06) rgba(32,48,38,.36)}
+.small{background:radial-gradient(circle at 40% 34%,#F2F7F1,#B9CCBE 70%,#93AE9C)}
+.small i{position:absolute;inset:9%;border-radius:50%;background:center/cover;box-shadow:inset 0 calc(var(--s)*.05) calc(var(--s)*.1) rgba(20,30,24,.5)}
+.s1{--s:calc(var(--d)*.46);--x:calc(var(--d)*-.79);--y:calc(var(--d)*-.3)}
+.s2{--s:calc(var(--d)*.4);--x:calc(var(--d)*-.75);--y:calc(var(--d)*.27)}
+.s3{--s:calc(var(--d)*.5);--x:calc(var(--d)*.8);--y:calc(var(--d)*-.22)}
+.chop{position:absolute;left:calc(var(--d)*.62);top:calc(var(--d)*.27);width:calc(var(--d)*.62);height:calc(var(--d)*.1);transform-origin:center}
+.chop::before,.chop::after{content:"";position:absolute;left:0;right:0;height:max(5px,calc(var(--d)*.018));border-radius:9px;background:linear-gradient(#7C3A25,#4F2114);box-shadow:0 6px 10px rgba(32,48,38,.26)}
+.chop::after{top:42%;transform:rotate(-2.4deg)}
+.steam{position:absolute;z-index:4;left:calc(var(--d)*-.3);top:calc(var(--d)*-.36);width:calc(var(--d)*.6);height:calc(var(--d)*.6);background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent);border-radius:50%;opacity:0}
+.cap{position:absolute;z-index:6;left:var(--gut);right:var(--gut);bottom:clamp(26px,5vh,56px);text-align:center;opacity:0}
+.cap h2{font-size:clamp(34px,5vw,68px)}
+.cap p{margin:6px auto 0;max-width:30em;font-weight:500}
+.days{position:absolute;left:50%;top:46%;--c:min(12.4vh,13vw);display:grid;grid-template-columns:repeat(6,var(--c));gap:calc(var(--c)*.16);translate:-50% -50%}
+.days b{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FAFCF8,#D6E2D8 60%,#AFC4B5);box-shadow:0 8px 16px -6px rgba(32,48,38,.36);display:grid;place-items:center;font:700 calc(var(--c)*.34)/1 var(--kai);opacity:0}
+.days b.f{background:radial-gradient(circle at 38% 32%,#C9553A,#A8341B 70%);color:#fff}
+
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.table *{animation-timing-function:linear;animation-fill-mode:both}
+.hero{animation:bye linear both;animation-timeline:--t;animation-range:contain 4% contain 17%}
+.main .lid{animation:lift linear both;animation-timeline:--t;animation-range:contain 5% contain 27%}
+.steam{animation:steam linear both;animation-timeline:--t;animation-range:contain 14% contain 42%}
+.s1,.s2,.s3,.chop{animation:slide linear both;animation-timeline:--t;animation-range:contain 20% contain 40%}
+.s1{--fx:-120vw;--fr:-50deg}.s2{--fx:-120vw;--fr:40deg;animation-range:contain 24% contain 44%}.s3{--fx:120vw;--fr:60deg;animation-range:contain 22% contain 42%}.chop{--fx:110vw;--fr:34deg;animation-range:contain 27% contain 46%}
+.main{animation:turn linear both;animation-timeline:--t;animation-range:contain 5% contain 60%}
+.set{animation:shrink linear both;animation-timeline:--t;animation-range:contain 58% contain 76%}
+.c1{animation:inout linear both;animation-timeline:--t;animation-range:contain 34% contain 60%}
+.days b{animation:pop linear both;animation-timeline:--t;animation-range:contain calc(64% + var(--i)*.55%) contain calc(72% + var(--i)*.55%)}
+.c2{animation:in linear both;animation-timeline:--t;animation-range:contain 78% contain 88%}
+}}
+@keyframes bye{to{opacity:0;transform:translateY(-9vh);visibility:hidden}}
+@keyframes lift{0%{transform:none}30%{transform:scale(1.14) translate(-2%,-3%)}80%{opacity:1}100%{transform:scale(1.5) translate(88%,-92%) rotate(38deg);opacity:0}}
+@keyframes steam{0%{opacity:0;transform:scale(.6)}40%{opacity:.8}100%{opacity:0;transform:scale(1.9) translateY(-14%)}}
+@keyframes slide{from{transform:translateX(var(--fx)) rotate(var(--fr))}to{transform:none}}
+@keyframes turn{from{transform:rotate(-16deg)}to{transform:none}}
+@keyframes shrink{0%{transform:none;opacity:1}72%{opacity:1}100%{transform:scale(.1);opacity:0}}
+@keyframes inout{0%{opacity:0;transform:translateY(30px)}22%,76%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-20px)}}
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@media(max-width:820px){
+ .set{--d:min(76vw,46vh)}
+ .s1{--x:calc(var(--d)*-.4);--y:calc(var(--d)*-.66);--s:calc(var(--d)*.44)}.s2{--x:calc(var(--d)*.36);--y:calc(var(--d)*-.7);--s:calc(var(--d)*.36)}.s3{--x:calc(var(--d)*-.34);--y:calc(var(--d)*.67);--s:calc(var(--d)*.4)}
+ .chop{left:calc(var(--d)*.02);top:calc(var(--d)*.6);width:calc(var(--d)*.56)}
+ .days{--c:min(14.4vw,9.4vh);grid-template-columns:repeat(5,var(--c));top:43%}
+ .hero{justify-content:flex-start}.hero .foot{margin-top:auto;flex-direction:column;align-items:flex-start;gap:14px}
+ h1{font-size:clamp(46px,15.4vw,84px)}.hero p{font-size:17px}
+}
+@media(max-width:820px){.set.main-set{top:54%}}
+
+section.s{padding:clamp(80px,12vw,170px) var(--gut)}
+/* 排日子 */
+.plan{display:grid;grid-template-columns:minmax(280px,5fr) 7fr;gap:clamp(36px,6vw,100px);align-items:start;background:var(--paper)}
+.plan .l{position:sticky;top:110px}
+.plan p.lead{margin:18px 0 30px;max-width:26em}
+label.f{display:block;font-weight:700;margin-bottom:8px}
+input[type=date]{width:100%;max-width:340px;height:60px;padding:0 18px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;font-size:20px;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:99px;background:var(--bg);font-weight:500;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:#fff}.seg label:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.span{font:700 clamp(30px,4.2vw,58px)/1.2 var(--kai);margin-bottom:22px}
+.span em{font-style:normal;color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,.7vw,10px);text-align:center}
+.cal small{font-size:14px;font-weight:700;color:var(--soft)}
+.cal div{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;line-height:1.1;font:700 clamp(15px,1.7vw,24px)/1.05 var(--kai);background:radial-gradient(circle at 38% 32%,#FAFCF8,#DCE7DD 62%,#B9CCBE);animation:pp .5s var(--out) both;animation-delay:calc(var(--i)*14ms)}
+.cal div span{font:500 12px/1.2 var(--sans)}
+.cal div.f{background:var(--red);color:#fff}.cal div.n{background:none;animation:none}
+@keyframes pp{from{opacity:0;transform:scale(.5)}}
+.note{font-size:15px;color:var(--soft);margin-top:20px}
+
+/* 食材：一整面照片疊上來 */
+.stack{position:relative}
+.ing{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;align-items:end;color:#fff}
+.ing+.ing{margin-top:45vh}
+.ing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ing::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,14,10,.82),rgba(18,14,10,.28) 48%,transparent 74%)}
+.ing div{position:relative;z-index:2;display:flex;align-items:flex-end;gap:clamp(18px,4vw,60px);padding:0 var(--gut) clamp(40px,8vh,90px)}
+.ing h3{font-size:clamp(150px,30vw,440px);line-height:.86;letter-spacing:0}
+.ing p{max-width:22em;font-size:clamp(17px,1.4vw,21px);font-weight:500;padding-bottom:1.2vw}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.ing img{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}}}
+@keyframes zoom{from{transform:scale(1.28)}to{transform:none}}
+
+/* 先問五件事 */
+.ask{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px)}
+.ask ul{list-style:none;padding:0}
+.ask li label{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:center;min-height:84px;padding:16px 0;cursor:pointer;font:700 clamp(22px,2.3vw,32px)/1.4 var(--kai)}
+.ask li+li{border-top:1px solid var(--line)}
+.ask input{appearance:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FAFCF8,#D6E2D8 60%,#AFC4B5);cursor:pointer;display:grid;place-items:center;transition:background-color 150ms}
+.ask input:checked{background:var(--red)}.ask input:checked::after{content:"";width:16px;height:9px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+
+/* 留言條 */
+.msg{background:var(--ginger);display:grid;grid-template-columns:6fr 6fr;gap:clamp(30px,6vw,100px);align-items:center}
+.slip{background:#FFFDF6;padding:clamp(24px,3vw,44px);border-radius:4px;box-shadow:0 30px 60px -30px rgba(80,50,10,.5);transform:rotate(-1.2deg);font:400 clamp(18px,1.5vw,22px)/1.95 var(--kai);white-space:pre-line;min-height:280px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.msg .ok{min-height:28px;margin-top:12px;font-weight:700}
+footer{padding:clamp(70px,9vw,130px) var(--gut) 40px;display:grid;gap:50px}
+footer .big{font:700 clamp(64px,17vw,290px)/1 var(--kai);letter-spacing:0;white-space:nowrap}
+footer dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px}
+footer dt{font-size:15px;color:var(--soft)}footer dd{margin:0;font-size:20px;font-weight:700}
+footer dd a{display:inline-block;min-height:44px;line-height:44px}
+footer small{font-size:14px;line-height:1.8;color:var(--soft)}
+@media(max-width:820px){.plan,.ask,.msg{grid-template-columns:1fr}.plan .l{position:static}footer dl{grid-template-columns:1fr}.ing div{flex-direction:column;align-items:flex-start}.cal div span{font-size:12px}}
+/* 減少動態，或瀏覽器不支援：直接擺好一桌 */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.table{height:auto}.top{position:relative}.main .lid{display:none}.small,.chop,.days{display:none}.ing+.ing{margin-top:0}.cal div{animation:none}}
+@supports not (animation-timeline:view()){.table{height:auto}.top{position:relative}.main .lid,.small,.chop,.days{display:none}}
+</style>
+<style>html.pre body{opacity:0}</style><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("luxe-anxin"))document.documentElement.classList.remove("pre");setTimeout(()=>document.documentElement.classList.remove("pre"),3000)</script>
+</head>
+<body>
+<a class="skip" href="#plan">跳到排日子</a>
+<header><a class="brand" href="#top">安馨養生月子餐</a><nav aria-label="主選單"><a href="#food">食材</a><a href="#ask">先問清楚</a><a href="#plan">排送餐日</a></nav></header>
+<main>
+<div class="table" id="top"><div class="top">
+  <div class="grain"></div>
+  <div class="hero"><h1><span>三十天，</span><span>好好吃飯。</span></h1>
+    <div class="foot"><p>安馨養生月子餐台中店。輸入預產期，先把一個月的送餐日子排出來。</p><a class="btn" href="#plan">排送餐日</a></div></div>
+  <div class="set main-set" aria-hidden="true">
+    <div class="dish small s1"><i style="background-image:url(img/ginger-s.webp)"></i></div>
+    <div class="dish small s2"><i style="background-image:url(img/date-s.webp)"></i></div>
+    <div class="dish small s3"><i style="background-image:url(img/rice-s.webp)"></i></div>
+    <div class="chop"></div>
+    <div class="dish main"><img src="img/bowl.webp" alt=""><div class="lid"></div></div>
+    <div class="steam"></div>
+  </div>
+  <div class="days" aria-hidden="true" id="days"></div>
+  <div class="cap c1"><h2>掀開蓋子，先喝湯。</h2></div>
+  <div class="cap c2"><h2>這樣的一桌，三十天。</h2></div>
+</div></div>
+
+<section class="s plan" id="plan">
+  <div class="l"><h2>哪一天<br>開始送？</h2>
+    <p class="lead">先用預產期排。寶寶早到或晚到，改一下日期，整個月會跟著移動。</p>
+    <label class="f" for="due">預產期</label><input type="date" id="due">
+    <p style="font-weight:700;margin-top:24px" id="sl">從哪天開始</p>
+    <div class="seg" role="radiogroup" aria-labelledby="sl"><label><input type="radio" name="off" value="0" checked>生產當天</label><label><input type="radio" name="off" value="3">第 4 天</label><label><input type="radio" name="off" value="5">第 6 天</label></div>
+  </div>
+  <div><p class="span" id="span" aria-live="polite"></p><div class="cal" id="cal"></div>
+    <p class="note">日曆只算日期。實際開始日、天數和餐數，以店家確認為準。</p></div>
+</section>
+
+<div class="stack" id="food">
+  <article class="ing"><img src="img/ginger.webp" alt="一整面帶土的老薑" loading="lazy"><div><h3>薑</h3><p>坐月子的廚房，多半從爆薑片開始。麻油雞、薑絲魚湯，都少不了它。</p></div></article>
+  <article class="ing"><img src="img/date.webp" alt="紅棗與木杓" loading="lazy"><div><h3>棗</h3><p>紅棗煮茶、燉湯都用得上，甜味是自己慢慢出來的。</p></div></article>
+  <article class="ing"><img src="img/rice.webp" alt="紫米近拍" loading="lazy"><div><h3>米</h3><p>紫米粥、白飯、桂圓糯米粥。湯之外，一碗飯讓人吃得飽。</p></div></article>
+</div>
+
+<section class="s ask" id="ask">
+  <div><h2>訂月子餐前，<br>先問這五件事</h2><p style="margin-top:18px;max-width:24em">勾起來的問題，會一起寫進下面的詢問內容。</p></div>
+  <ul id="qs">
+    <li><label><input type="checkbox" value="可以試吃嗎？費用怎麼算？">可以試吃嗎？</label></li>
+    <li><label><input type="checkbox" value="一天送幾次？大概幾點到？">一天送幾次、幾點到？</label></li>
+    <li><label><input type="checkbox" value="有不吃的食材，可以換嗎？">不吃的食材可以換嗎？</label></li>
+    <li><label><input type="checkbox" value="如果提早生，送餐日怎麼改？">提早生，日子怎麼改？</label></li>
+    <li><label><input type="checkbox" value="中途想暫停或退訂，怎麼處理？">中途暫停或退訂怎麼算？</label></li>
+  </ul>
+</section>
+
+<section class="s msg" id="msg">
+  <div><h2>寫好了，<br>貼給店家就行</h2><p style="margin-top:16px;max-width:24em">日期和問題都帶進來了。複製之後，用 IG 私訊貼上，或照著打電話問。</p>
+    <div class="act"><button class="btn" id="copy">複製這段話</button><a class="btn ghost" href="tel:0425343563">撥 04-2534-3563</a></div><p class="ok" id="ok" role="status"></p></div>
+  <div class="slip" id="slip"></div>
+</section>
+</main>
+<footer>
+  <dl><div><dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%BD%AD%E5%AD%90%E5%8D%80%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B522%E5%B7%B722%E8%99%9F" target="_blank" rel="noopener">潭子區中山路二段 22 巷 22 號</a></dd></div><div><dt>電話</dt><dd><a href="tel:0425343563">04-2534-3563</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/anxinfood/" target="_blank" rel="noopener">@anxinfood</a></dd></div></dl>
+  <div class="big" aria-hidden="true">安心吃飯</div>
+  <small>嘿皮製作的示範網站，非店家官方網站。照片為示意，不是店家的餐點。圖片：Bigul Malayi（CC0）、wizdata（CC0）、<a href="https://commons.wikimedia.org/wiki/File:Red_Dates.jpg">Richard from Vancouver（CC BY 2.0）</a>、<a href="https://commons.wikimedia.org/wiki/File:Purple_rice_grains.jpg">Chouk Khmer（CC BY-SA 4.0）</a>，皆經裁切。</small>
+</footer>
+<script src="perf.js" defer></script><script src="lenis.min.js"></script><script src="smooth.js"></script><script src="luxe.js"></script>
+<script>
+const $=s=>document.querySelector(s),D=864e5;
+$('#days').innerHTML=Array.from({length:30},(_,i)=>`<b style="--i:${i}"${i?'':' class="f"'}>${i+1}</b>`).join('');
+// 日期都用當地時間的中午算，避開時區和換日
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const noon=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const md=d=>`${d.getMonth()+1} 月 ${d.getDate()} 日`,W='日一二三四五六';
+const due=$('#due');due.value=iso(add(new Date(),60));
+let text='';
+function draw(){
+  if(!due.value)return;
+  const s=add(noon(due.value),+$('[name=off]:checked').value),e=add(s,29);
+  $('#span').innerHTML=`<em>${md(s)}</em>開始，<br>吃到 ${md(e)}`;
+  $('#cal').innerHTML=[...W].map(w=>`<small>${w}</small>`).join('')+'<div class="n"></div>'.repeat(s.getDay())+Array.from({length:30},(_,i)=>{const d=add(s,i);return`<div style="--i:${i}"${i?'':' class="f"'}>${d.getDate()}${!i||d.getDate()==1?`<span>${d.getMonth()+1} 月</span>`:''}</div>`}).join('');
+  const q=[...document.querySelectorAll('#qs :checked')].map(x=>'・'+x.value);
+  text=`您好，想詢問月子餐。\n預產期：${noon(due.value).getFullYear()} 年 ${md(noon(due.value))}\n希望送餐：${md(s)}到 ${md(e)}，共 30 天`+(q.length?`\n\n想先請問：\n${q.join('\n')}`:'')+'\n\n再麻煩您回覆，謝謝！';
+  $('#slip').textContent=text;
+}
+due.addEventListener('change',draw);document.querySelectorAll('[name=off],#qs input').forEach(x=>x.addEventListener('change',draw));draw();
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('#ok').textContent='已複製，可以貼給店家了。'}catch{getSelection().selectAllChildren($('#slip'));$('#ok').textContent='請按住已選取的文字複製。'}});
+</script>
+</body></html>
