@@ -47,7 +47,7 @@ const order=[0,1,2,3].flatMap(z=>{const a=teeth.map((t,i)=>t.z==z?i:-1).filter(i
 let t0=0,tm=0;
 function beat(){const s=Math.min(120,(Date.now()-t0)/1000),z=Math.min(3,Math.floor(s/30)),lit=Math.floor(s/120*order.length),r=Math.ceil(120-s);
   order.forEach((k,i)=>els[k].classList.toggle('on',i<lit));$('#sec').textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;$('#zt').textContent=s<120?`現在刷${Z[z]}`:'四區都刷到了';
-  if($('#zone').dataset.z!=z||s>=120){$('#zone').dataset.z=z;$('#zone').textContent=s<120?`現在刷畫面上的${Z[z]}這一區`:'兩分鐘到，漱漱口吧。'}
+  if($('#zone').dataset.z!=z||s>=120){$('#zone').dataset.z=z;$('#zone').textContent=s<120?`現在刷畫面上的${Z[z]}這一區`:'兩分鐘到了。'}
   if(s>=120)stop()}
 function stop(){clearInterval(tm);tm=0;$('#go').textContent='再刷一次'}
 $('#go').addEventListener('click',()=>{if(tm){stop();$('#zone').textContent='先停在這裡。';return}t0=Date.now();delete $('#zone').dataset.z;$('#go').textContent='停下來';tm=setInterval(beat,250);beat()});
