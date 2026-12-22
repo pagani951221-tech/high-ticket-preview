@@ -35,7 +35,11 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 
 // 電梯按鈕：直接到那一層停住的位置（對應 CSS ride 的停留點）
 const STOP=[.03,.22,.41,.60,.79,.98];
-$$('.panel button').forEach(a=>a.addEventListener('click',()=>{const L=$('#lift'),y=L.getBoundingClientRect().top+scrollY,r=L.offsetHeight-innerHeight,to=y+r*(.08+.92*STOP[a.dataset.f]);window.lenis?lenis.scrollTo(to,{duration:1.6}):scrollTo({top:to})}));
+// 樓層面板：到哪一層，哪一顆亮；移動時箭頭跑
+{const L=$('#lift'),P=$('.panel'),B=$$('.panel button'),dir=$('.dir');let r=0,py=0;const f=()=>{r=0;const b=L.getBoundingClientRect(),h=innerHeight;if(b.top>h||b.bottom<0)return;const u=((-b.top)/(b.height-h)-.08)/.92,i=STOP.reduce((m,s,j)=>Math.abs(s-u)<Math.abs(STOP[m]-u)?j:m,0);
+  B.forEach(x=>{const on=x.dataset.f==i;x.classList.toggle('at',on);on?(x.setAttribute('aria-current','true'),x.classList.remove('to')):x.removeAttribute('aria-current')});P.classList.toggle('mv',u>0&&u<1&&Math.abs(STOP[i]-u)>.045);dir.classList.toggle('dn',-b.top<py);py=-b.top};
+  addEventListener('scroll',()=>{r||=requestAnimationFrame(f)},{passive:true});f()}
+$$('.panel button').forEach(a=>a.addEventListener('click',()=>{$$('.panel .to').forEach(x=>x.classList.remove('to'));if(!a.classList.contains('at'))a.classList.add('to');const L=$('#lift'),y=L.getBoundingClientRect().top+scrollY,r=L.offsetHeight-innerHeight,to=y+r*(.08+.92*STOP[a.dataset.f]);window.lenis?lenis.scrollTo(to,{duration:1.6}):scrollTo({top:to})}));
 
 // 刷牙：上下各 14 顆，四區各 30 秒
 const N=14,teeth=[];
@@ -44,10 +48,10 @@ for(const up of[1,0])for(let i=0;i<N;i++){const t=Math.PI*(i+.5)/N,x=260-Math.co
 $('#mouth').innerHTML=teeth.map(t=>t.h).join('')+'<text x="260" y="292" font-size="64" id="sec">2:00</text><text x="260" y="326" font-size="20" id="zt">準備好就開始</text>';
 const els=$$('.tooth'),Z=['左上','右上','右下','左下'];
 const order=[0,1,2,3].flatMap(z=>{const a=teeth.map((t,i)=>t.z==z?i:-1).filter(i=>i>=0);return z==2||z==3?a.reverse():a});
-let t0=0,tm=0;
-function beat(){const s=Math.min(120,(Date.now()-t0)/1000),z=Math.min(3,Math.floor(s/30)),lit=Math.floor(s/120*order.length),r=Math.ceil(120-s);
+let t0=0,tm=0,sec=-1;window.brushing=()=>({s:tm?Math.min(120,(Date.now()-t0)/1000):sec,run:!!tm}); // 給 scene.js 知道刷到哪裡
+function beat(){const s=sec=Math.min(120,(Date.now()-t0)/1000),z=Math.min(3,Math.floor(s/30)),lit=Math.floor(s/120*order.length),r=Math.ceil(120-s);
   order.forEach((k,i)=>els[k].classList.toggle('on',i<lit));$('#sec').textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;$('#zt').textContent=s<120?`現在刷${Z[z]}`:'四區都刷到了';
   if($('#zone').dataset.z!=z||s>=120){$('#zone').dataset.z=z;$('#zone').textContent=s<120?`現在刷畫面上的${Z[z]}這一區`:'兩分鐘到了。'}
-  if(s>=120)stop()}
-function stop(){clearInterval(tm);tm=0;$('#go').textContent='再刷一次'}
+  if(s>=120)stop();window.brushKick?.()}
+function stop(){clearInterval(tm);tm=0;$('#go').textContent='再刷一次';window.brushKick?.()}
 $('#go').addEventListener('click',()=>{if(tm){stop();$('#zone').textContent='先停在這裡。';return}t0=Date.now();delete $('#zone').dataset.z;$('#go').textContent='停下來';tm=setInterval(beat,250);beat()});

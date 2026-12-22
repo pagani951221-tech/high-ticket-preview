@@ -9,7 +9,6 @@
 <meta name="description" content="安馨養生月子餐台中店示範網站：輸入預產期，排出三十天的送餐日曆。台中市潭子區中山路二段 22 巷 22 號。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/bowl.webp">
 <style>
 :root{--bg:#E6ECE3;--paper:#F5F7F1;--cel:#BFD0C3;--cel-d:#8FAA98;--ink:#202B25;--soft:#4B5A51;--line:#C9D4C8;--red:#A8341B;--ginger:#E5C27B;--kai:"LXGW WenKai TC",serif;--sans:"Noto Sans TC",system-ui,sans-serif;--out:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,5vw,80px)}
 *{box-sizing:border-box;margin:0}
@@ -34,7 +33,9 @@ header nav a{font-size:15px;font-weight:500;line-height:44px;padding:0 18px;bord
 header nav a:last-child{background:var(--ink);color:#fff}
 @media(max-width:640px){header nav a:not(:last-child){display:none}}
 
-/* 餐桌：從正上方往下看 */
+/* 餐桌：立體畫面在 scene.js；跑不動時（.no3d）才用下面這組圖片 */
+.gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.gl.ready{opacity:1}
+html:not(.no3d) :is(.set,.days){display:none}
 .table{height:520vh;view-timeline:--t block}
 .top{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:var(--bg)}
 .hero{position:absolute;inset:0;z-index:5;padding:clamp(84px,12vh,130px) var(--gut) clamp(24px,4vh,44px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
@@ -114,10 +115,10 @@ input[type=date]{width:100%;max-width:340px;height:60px;padding:0 18px;border:1.
 .span em{font-style:normal;color:var(--red)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,.7vw,10px);text-align:center}
 .cal small{font-size:14px;font-weight:700;color:var(--soft)}
-.cal div{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;line-height:1.1;font:700 clamp(15px,1.7vw,24px)/1.05 var(--kai);background:#DFE8DF;animation:pp .5s var(--out) both;animation-delay:calc(var(--i)*14ms)}
+.cal div{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;line-height:1.1;font:700 clamp(15px,1.7vw,24px)/1.05 var(--kai);background:radial-gradient(circle at 36% 28%,#F3F8F3,#D5E2D8 46%,#BCD0C1 100%);box-shadow:inset 0 0 0 1.5px #EEF4EE,inset 0 0 0 clamp(3px,.42vw,6px) #C9DACD,inset 0 0 0 clamp(4px,.5vw,7px) #EAF1EA,0 5px 9px -4px rgba(32,48,38,.42);animation:pp .74s cubic-bezier(.3,0,.25,1) both;animation-delay:calc(var(--i)*26ms)}
 .cal div span{font:500 12px/1.2 var(--sans)}
-.cal div.f{background:var(--red);color:#fff}.cal div.n{background:none;animation:none}
-@keyframes pp{from{opacity:0;transform:scale(.5)}}
+.cal div.f{background:radial-gradient(circle at 36% 28%,#BE4629,#A8341B 45%,#8B2712);box-shadow:inset 0 0 0 1.5px #D98A72,inset 0 0 0 clamp(3px,.42vw,6px) #97301A,inset 0 0 0 clamp(4px,.5vw,7px) #D07A62,0 5px 9px -4px rgba(70,20,8,.55);color:#fff}.cal div.n{background:none;box-shadow:none;animation:none}.cal{perspective:900px}
+@keyframes pp{0%{opacity:0;transform:translateY(-26px) rotateX(-96deg) scale(1.08)}35%{opacity:1}58%{transform:translateY(0) rotateX(16deg)}78%{transform:rotateX(-7deg)}100%{transform:none}}
 .note{font-size:15px;color:var(--soft);margin-top:20px}
 
 /* 食材：小張照片配用法 */
@@ -162,7 +163,7 @@ footer small{font-size:14px;line-height:1.8;color:var(--soft)}
     <div class="dish small s2"><i style="background-image:url(img/date-s.webp)"></i></div>
     <div class="dish small s3"><i style="background-image:url(img/rice-s.webp)"></i></div>
     <div class="chop"></div>
-    <div class="dish main"><img src="img/bowl.webp" alt=""><div class="lid"></div></div>
+    <div class="dish main"><img src="img/bowl.webp" alt="" loading="lazy"><div class="lid"></div></div>
     <div class="steam"></div>
   </div>
   <div class="days" aria-hidden="true" id="days"></div>
@@ -210,7 +211,7 @@ footer small{font-size:14px;line-height:1.8;color:var(--soft)}
   <dl><div><dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%BD%AD%E5%AD%90%E5%8D%80%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B522%E5%B7%B722%E8%99%9F" target="_blank" rel="noopener">潭子區中山路二段 22 巷 22 號</a></dd></div><div><dt>電話</dt><dd><a href="tel:0425343563">04-2534-3563</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/anxinfood/" target="_blank" rel="noopener">@anxinfood</a></dd></div></dl>
   <small>嘿皮製作的示範網站，非店家官方網站。照片為示意，不是店家的餐點。圖片：Bigul Malayi（CC0）、wizdata（CC0）、<a href="https://commons.wikimedia.org/wiki/File:Red_Dates.jpg">Richard from Vancouver（CC BY 2.0）</a>、<a href="https://commons.wikimedia.org/wiki/File:Purple_rice_grains.jpg">Chouk Khmer（CC BY-SA 4.0）</a>，皆經裁切。</small>
 </footer>
-<script src="perf.js" defer></script><script src="lenis.min.js"></script><script src="smooth.js"></script>
+<script src="scene.js" defer></script><script src="perf.js" defer></script><script src="lenis.min.js"></script><script src="smooth.js"></script>
 <script>
 const $=s=>document.querySelector(s),D=864e5;
 $('#days').innerHTML=Array.from({length:30},(_,i)=>`<b style="--i:${i}"${i?'':' class="f"'}>${i+1}</b>`).join('');

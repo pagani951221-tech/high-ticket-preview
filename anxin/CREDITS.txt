@@ -2,3 +2,4 @@ ginger: Fresh ginger roots piled together in the hypermarket in Kozh / Bigul Mal
 date: Red Dates / Richard from Vancouver, Canada / by 2.0 / https://commons.wikimedia.org/wiki/File:Red_Dates.jpg
 rice: Purple rice grains / Chouk Khmer / by-sa 4.0 / https://commons.wikimedia.org/wiki/File:Purple_rice_grains.jpg
 soup: Samgye-tang 2 / wizdata / cc0 1.0 / https://commons.wikimedia.org/wiki/File:Samgye-tang_2.jpg
+立體模型：自製（three.js，MIT）。材質與燈光：Poly Haven（CC0）rough_linen、oak_veneer_01、white_studio_05，經調色壓縮。湯的照片是上面的 soup，裁切後貼在立體的鍋子裡。

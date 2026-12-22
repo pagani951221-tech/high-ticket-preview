@@ -21,7 +21,8 @@ function box([x,y,w,d,h,c]){const f=(s,k)=>`<i style="background:${shade(c,k)};t
 const svgFill=`<svg class="fills" viewBox="0 0 600 420">${Object.entries(ROOMS).map(([k,r])=>`<rect data-k="${k}" x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}" fill="${r[5]}"/>`).join('')}</svg>`;
 const svgLine=`<svg class="lines" viewBox="0 0 600 420"><g fill="none" stroke="#1C3FC4" stroke-linecap="square"><g stroke-width="8">${WALLS.map(w=>`<path d="M${w[0]} ${w[1]}L${w[2]} ${w[3]}"/>`).join('')}</g><g stroke-width="1.5">${BOX.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`).join('')}<path d="M0 260H70A70 70 0 0 1 0 330M330 130H275A55 55 0 0 0 330 185M330 290H275A55 55 0 0 0 330 345M0-30H600M0-38V-22M600-38V-22M200-36V-24M330-36V-24M632 0V420M624 0H640M624 420H640M626 230H638"/></g></g><g fill="#1C3FC4" font-family="Archivo,sans-serif" font-size="15" font-weight="600" text-anchor="middle"><text x="100" y="-40">400</text><text x="265" y="-40">260</text><text x="465" y="-40">540</text><text x="654" y="120">460</text><text x="654" y="330">380</text></g></svg>`;
 const plan=()=>`<div class="world"><div class="plan">${svgFill}${svgLine}<div class="up">${WALLS.map(wall).join('')}${BOX.map(box).join('')}</div></div></div>`;
-$('#fit1').innerHTML=plan();$('#fit2').innerHTML=plan();$('#fit2 .lines').remove();
+// 立體畫面在 scene.js；手機或瀏覽器跑不動時才用這個 CSS 版
+window.flat=()=>{$('#fit1').innerHTML=plan();$('#fit2').innerHTML=plan();$('#fit2 .lines').remove();room(T3.room,false)};
 function fit(){const w=innerWidth,h=innerHeight,m=w<=900,e=$('.eye').style;
   e.setProperty('--k',m?w*.86/690:Math.min(w*.49/690,h*.64/470));e.setProperty('--ox',m?'-2%':'21%');e.setProperty('--oy',m?'2%':'11%');
   const b=$('#box').getBoundingClientRect();$('#box').style.setProperty('--k2',Math.min(b.width/830,b.height/640))}
@@ -31,9 +32,13 @@ fit();addEventListener('resize',fit);
 const sb=[...document.querySelectorAll('#svl button')],si=[...document.querySelectorAll('#pics img')];
 sb.forEach((b,i)=>{const on=()=>{sb.forEach((x,j)=>x.setAttribute('aria-pressed',j==i));si.forEach((x,j)=>x.classList.toggle('on',j==i))};b.addEventListener('click',on);b.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&on())});
 
+// 四張圖：線畫完就動一次；點一下再看一次
+const fio=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');fio.unobserve(e.target)}}),{threshold:.72});
+document.querySelectorAll('.draw figure').forEach(f=>{fio.observe(f);f.addEventListener('click',()=>{f.classList.remove('go');f.offsetWidth;f.classList.add('go')})});
+
 // 轉一轉：拖曳，放手後帶一點慣性；選房間時轉過去
 const bx=$('#box');let rz=-34,vz=0,tz=null,raf=0,px=null;
-const put=()=>bx.style.setProperty('--rz',rz+'deg');bx.style.setProperty('--rx','56deg');put();
+const T3=window.T3={rz,room:'living'},put=()=>{bx.style.setProperty('--rz',rz+'deg');T3.rz=rz;T3.kick?.()};bx.style.setProperty('--rx','56deg');put();
 const loop=()=>{raf=0;if(tz!=null){const d=tz-rz;rz+=d*.09;if(Math.abs(d)<.1){rz=tz;tz=null}}else{rz+=vz;vz*=.94}put();if(tz!=null||Math.abs(vz)>.04)raf=requestAnimationFrame(loop)};
 const go=()=>{if(RM){if(tz!=null)rz=tz;tz=null;vz=0;put()}else if(!raf)raf=requestAnimationFrame(loop)};
 bx.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;px=e.clientX;vz=0;tz=null;bx.setPointerCapture(e.pointerId);bx.classList.add('drag')});
@@ -43,7 +48,7 @@ document.querySelectorAll('.rot button').forEach(b=>b.addEventListener('click',(
 const ANG={living:-20,dining:-150,kitchen:160,bedroom:140,bath:34};
 $('#rp').innerHTML=Object.entries(ROOMS).map(([k,r])=>`<img data-k="${k}" src="img/${k}-m.webp" alt="${r[0]}（示意照片）" loading="lazy">`).join('');
 $('#tabs').innerHTML=Object.entries(ROOMS).map(([k,r])=>`<button data-k="${k}">${r[0]}</button>`).join('');
-function room(k,turn=true){const r=ROOMS[k];
+function room(k,turn=true){const r=ROOMS[k];if(T3.room!=k){T3.room=k;T3.at=performance.now()}
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
   document.querySelectorAll('#rp img').forEach(i=>i.classList.toggle('on',i.dataset.k==k));
   document.querySelectorAll('#fit2 .fills rect').forEach(q=>q.setAttribute('fill',q.dataset.k==k?'#1C3FC4':ROOMS[q.dataset.k][5]));

@@ -46,42 +46,70 @@ h1{font-size:clamp(44px,5.7vw,100px);line-height:1.2}
 .door .dr::after{content:"";position:absolute;right:16%;top:58%;width:9px;height:9px;border-radius:50%;background:var(--pine-d)}
 .bush{height:clamp(30px,4vw,56px);background:radial-gradient(circle at 20% 100%,#7FA58F 0 34%,transparent 35%),radial-gradient(circle at 52% 100%,#95B8A2 0 40%,transparent 41%),radial-gradient(circle at 84% 100%,#7FA58F 0 30%,transparent 31%)}
 
+/* 立體版（scene.js）跑起來之後，樓房和牙齒改由它畫；按鈕和文字還是網頁本身 */
+.hero{position:relative}.hero>.t,.hero>.house{z-index:1}.hero>.t{position:relative}
+.gl,.gl2{position:absolute;pointer-events:none;opacity:0;transition:opacity .45s}.gl,.gl2{inset:0;width:100%;height:100%}.g3 .gl,.g3m .gl2{opacity:1}
+.g3 .roof,.g3 .face,.g3 .win,.g3 .win.past,.g3 .win:disabled,.g3 .win[aria-pressed=true]{background:none}.g3 .roof::before,.g3 .win::before,.g3 .win::after{display:none}.g3 .roof b,.g3 .door>*{visibility:hidden}
+.g3 .win{translate:none!important}.g3 .win[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--glow)}
+@media(min-width:901px){.hero{padding-bottom:38px}}
+
 /* 電梯 */
-.lift{height:820vh;view-timeline:--l block;background:var(--pine-d)}
+.lift{height:820vh;view-timeline:--l block 0px;background:var(--pine-d)}
 .cab{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
 .shaft{position:absolute;inset:0 0 auto;height:600%;transform:translateY(-83.3333%)}
-.fl{position:relative;height:16.66667%;display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,90px);align-items:center;padding:90px calc(var(--gut) + 96px) 50px var(--gut);border-bottom:22px solid var(--pine-d);overflow:clip}
+.fl{position:relative;height:16.66667%;--sl:40px;display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,90px);align-items:center;padding:90px calc(var(--gut) + 96px) 72px var(--gut);overflow:clip}
+/* 樓板：地坪、混凝土、鋼梁，底下一條燈 */
+.fl::after{content:"";position:absolute;inset:auto 0 0;height:var(--sl);background:linear-gradient(90deg,transparent 0 47%,#0003 47% 47.4%,transparent 47.4%),repeating-linear-gradient(90deg,#0000 0 118px,#0002 118px 120px),linear-gradient(#F4EBD3 0 9%,#8A6A3C 9% 13%,#A9B8AC 13% 44%,#7F9387 44% 47%,#0F2B24 47% 52%,#2B6455 52% 58%,#1C493E 58% 78%,#12332B 78% 86%,#FFE7AE 86%)}
+.fl::before{content:"";position:absolute;inset:0 0 auto;height:26%;background:linear-gradient(#FFF6DCB0,#FFF6DC00);pointer-events:none}
 .fl h2{font-size:clamp(34px,4.8vw,74px)}
 .fl p{max-width:25em;margin-top:16px;font-size:18px}
 .fl .pic{position:relative;height:min(66vh,620px);border-radius:22px;overflow:hidden;z-index:1}
 .fl .pic img{width:100%;height:100%;object-fit:cover}
 .fl>div:first-child{position:relative;z-index:2}
 .fr{background:#DCE7E4}.f5{background:var(--mist)}.f4{background:var(--peach)}.f3{background:var(--butter)}.f2{background:var(--mist)}.f1{background:var(--butter)}
-.panel{position:absolute;z-index:6;right:var(--gut);top:50%;translate:0 -50%;width:72px;border-radius:24px;background:var(--pine);padding:8px;color:#fff}
-.led{height:60px;border-radius:16px;background:#12332B;overflow:hidden;margin-bottom:8px}
+.panel{position:absolute;z-index:6;right:var(--gut);top:50%;translate:0 -50%;width:72px;border-radius:24px;background:repeating-linear-gradient(90deg,#fff0 0 2px,#ffffff08 2px 3px),linear-gradient(100deg,#2D6A5A,#23564A 45%,#1C483D);box-shadow:inset 0 1px 0 #ffffff55,inset 0 0 0 1px #0F2B2466,0 14px 26px -12px #0F2B24aa;padding:8px;color:#fff}
+.led{position:relative;height:60px;border-radius:16px;background:#0F2B24;overflow:hidden;box-shadow:inset 0 3px 8px #0009,0 1px 0 #ffffff38}.led::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,#ffffff2e,#fff0 42%),repeating-linear-gradient(#0000 0 2px,#0003 2px 3px)}.led span{text-shadow:0 0 12px #FFB84799}
+.dir{display:grid;justify-items:center;gap:2px;height:22px;padding:4px 0 2px}.dir i{width:12px;height:4px;background:#0F2B24;clip-path:polygon(50% 0,100% 100%,78% 100%,50% 45%,22% 100%,0 100%);transition:background-color .2s}.dir.dn{rotate:180deg}.mv .dir i{animation:dir .9s linear infinite}.mv .dir i:nth-child(2){animation-delay:-.2s}.mv .dir i:nth-child(1){animation-delay:-.4s}
+@keyframes dir{0%,45%{background:var(--glow)}60%,100%{background:#0F2B24}}
 .led div{height:600%;transform:translateY(-83.3333%);color:var(--glow);font:400 34px/60px var(--round);text-align:center}.led span{display:block;height:60px}
-.panel button{border:0;padding:0;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;margin:5px auto 0;border-radius:50%;background:#F7F2E4;color:var(--ink);font:400 19px/1 var(--round);text-decoration:none}
+.panel button{border:0;padding:0;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;margin:5px auto 0;border-radius:50%;background:radial-gradient(circle at 38% 28%,#fff,#F7F2E4 45%,#DDD3B8);box-shadow:0 0 0 2px #143A31,0 0 0 3px #4B8A77,inset 0 -3px 5px #00000026;transition:transform .12s,box-shadow .25s,background-color .2s;color:var(--ink);font:400 19px/1 var(--round);text-decoration:none}
 @media(hover:hover){.panel button:hover{background:var(--glow)}}
-.leaf{position:absolute;z-index:8;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#2B6657,var(--pine) 40%,#1E4C41);display:none}
-.leaf.a{left:0;box-shadow:inset -3px 0 var(--pine-d)}.leaf.z{right:0;box-shadow:inset 3px 0 var(--pine-d)}
+.panel button:active{transform:translateY(2px) scale(.95)}.panel button.at{background:radial-gradient(circle at 40% 32%,#FFF3CC,#FFCF6B 62%,#EDB547);box-shadow:0 0 0 2px #143A31,0 0 0 4px #FFDF95,0 0 16px 3px #FFC34F88}.panel button.to:not(.at){animation:to .7s steps(2,jump-none) infinite}@keyframes to{to{background:var(--glow)}}
+.leaf{position:absolute;z-index:8;top:0;bottom:0;width:50.2%;display:none;background:linear-gradient(#0000 calc(100% - 13vh),#0003 0 calc(100% - 13vh + 2px),#0000 0),linear-gradient(#0000 calc(100% - 13vh),#E8C77A 0,#CDA552 calc(100% - 9vh),#D9B463 calc(100% - 5vh),#A98138),repeating-linear-gradient(90deg,#1A463B 0 2px,#2C6859 4px 7px,#23564A 14px 22px,#1C4A3F 26px 28px);background-repeat:no-repeat,no-repeat,repeat;box-shadow:0 0 44px #0F2B2480}
+.leaf::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#143A31,#4B8A77 30%,#2C6859 60%,#0F2B24)}.leaf.a::after{right:0}.leaf.z::after{left:0;scale:-1 1}
+/* 門上的長窗：看得到裡面的燈 */
+.leaf i{position:absolute;top:16vh;height:38vh;width:clamp(26px,5.4vw,84px);border-radius:99px;background:radial-gradient(60% 34% at 50% 30%,#FFF7DD,#FFDf95 48%,#E9B557 100%);box-shadow:0 0 0 5px #C39A48,0 0 0 7px #7C5A22,0 0 0 8px #ffffff30,inset 0 10px 22px #7C5A2299,inset 0 0 0 2px #7C5A2266}.leaf i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,#fff0 30%,#ffffff8c 31% 44%,#fff0 45% 52%,#ffffff55 53% 57%,#fff0 58%)}.leaf.a i{right:30%}.leaf.z i{left:30%}
+/* 車廂門：玻璃做的，關著也看得到裡面的字 */
+.gate{position:absolute;z-index:5;top:0;bottom:0;width:50.05%;display:none;overflow:clip;background:linear-gradient(108deg,#fff0 18%,#ffffff3d 18.3% 27%,#fff0 27.3% 33%,#ffffff24 33.3% 36%,#fff0 36.3%);box-shadow:inset 0 0 0 12px #23564A,inset 0 0 0 13px #4B8A77,inset 0 0 0 15px #143A31,inset 0 0 26px 12px #0F2B2433}.gate.a{left:0}.gate.z{right:0}
+.gate::after{content:"";position:absolute;top:50%;width:7px;height:19vh;translate:0 -50%;border-radius:9px;background:linear-gradient(90deg,#A98138,#F6DC9B 40%,#C39A48);box-shadow:3px 4px 6px #0F2B2455}.gate.a::after{right:27px}.gate.z::after{left:27px}
+.gate i{position:absolute;inset:0 15px auto;height:30vh;background:linear-gradient(#fff0,#FFF3CC8c 46%,#fff 50%,#FFF3CC8c 54%,#fff0)}
+.leaf.a{left:0}.leaf.z{right:0}
 .sign{position:absolute;z-index:9;inset:0;display:none;place-content:center;text-align:center;color:#fff;pointer-events:none;padding:0 var(--gut)}
 .sign h2{color:var(--glow)}.sign p{font-size:18px;margin-top:10px}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
 .leaf{display:block;animation:la linear both;animation-timeline:--l;animation-range:contain 2% contain 8%}.leaf.z{animation-name:lz}
 .sign{display:grid;animation:gone linear both;animation-timeline:--l;animation-range:contain 0% contain 2.4%}
+.gate{display:block;animation:ga linear both;animation-timeline:--l;animation-range:contain 8% contain 100%}.gate.z{animation-name:gz}.gate i{animation:pass linear both;animation-timeline:--l;animation-range:contain 8% contain 100%}
 .shaft,.led div{animation:ride linear both;animation-timeline:--l;animation-range:contain 8% contain 100%}
 .fl .pic img{animation:drift linear both;animation-timeline:view();animation-range:cover}
 }}
-@keyframes la{to{transform:translateX(-100%)}}@keyframes lz{to{transform:translateX(100%)}}
+/* 外門：先夾緊、彈開一條縫、停一下，再往兩邊拉開 */
+@keyframes la{0%{transform:none}10%{transform:translateX(.18%)}20%,27%{transform:translateX(-1.6%);animation-timing-function:cubic-bezier(.5,0,.2,1)}93%{transform:translateX(-101.5%)}100%{transform:translateX(-100.6%)}}
+@keyframes lz{0%{transform:none}10%{transform:translateX(-.18%)}20%,27%{transform:translateX(1.6%);animation-timing-function:cubic-bezier(.5,0,.2,1)}93%{transform:translateX(101.5%)}100%{transform:translateX(100.6%)}}
+@keyframes ga{0%,5.8%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}8.1%{transform:translateX(0)}8.5%{transform:translateX(-.5%)}8.9%,16.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}19%,24.8%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}27.1%{transform:translateX(0)}27.5%{transform:translateX(-.5%)}27.9%,35.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}38%,43.8%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}46.1%{transform:translateX(0)}46.5%{transform:translateX(-.5%)}46.9%,54.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}57%,62.8%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}65.1%{transform:translateX(0)}65.5%{transform:translateX(-.5%)}65.9%,73.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}76%,81.8%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}84.1%{transform:translateX(0)}84.5%{transform:translateX(-.5%)}84.9%,92.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}95%,100%{transform:translateX(-100%)}}
+@keyframes gz{0%,5.8%{transform:translateX(100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}8.1%{transform:translateX(0)}8.5%{transform:translateX(.5%)}8.9%,16.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}19%,24.8%{transform:translateX(100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}27.1%{transform:translateX(0)}27.5%{transform:translateX(.5%)}27.9%,35.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}38%,43.8%{transform:translateX(100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}46.1%{transform:translateX(0)}46.5%{transform:translateX(.5%)}46.9%,54.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}57%,62.8%{transform:translateX(100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}65.1%{transform:translateX(0)}65.5%{transform:translateX(.5%)}65.9%,73.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}76%,81.8%{transform:translateX(100%);animation-timing-function:cubic-bezier(.5,0,.3,1)}84.1%{transform:translateX(0)}84.5%{transform:translateX(.5%)}84.9%,92.7%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}95%,100%{transform:translateX(100%)}}
+/* 每過一層，樓板下的燈從上往下掃過玻璃 */
+@keyframes pass{0%,8%{transform:translateY(-32vh)}17%{transform:translateY(102vh)}17.01%{transform:translateY(-32vh)}18%,27%{transform:translateY(-32vh)}36%{transform:translateY(102vh)}36.01%{transform:translateY(-32vh)}37%,46%{transform:translateY(-32vh)}55%{transform:translateY(102vh)}55.01%{transform:translateY(-32vh)}56%,65%{transform:translateY(-32vh)}74%{transform:translateY(102vh)}74.01%{transform:translateY(-32vh)}75%,84%{transform:translateY(-32vh)}93%{transform:translateY(102vh)}93.01%{transform:translateY(-32vh)}100%{transform:translateY(-32vh)}}
 @keyframes gone{to{opacity:0;transform:scale(1.06)}}
 @keyframes drift{from{transform:scale(1.2) translateY(-5%)}to{transform:scale(1.2) translateY(5%)}}
 /* 每層停一下，中間用先慢後快再慢的速度上去 */
-@keyframes ride{0%,7%{transform:translateY(-83.3333%);animation-timing-function:cubic-bezier(.6,0,.3,1)}18%,26%{transform:translateY(-66.6667%);animation-timing-function:cubic-bezier(.6,0,.3,1)}37%,45%{transform:translateY(-50%);animation-timing-function:cubic-bezier(.6,0,.3,1)}56%,64%{transform:translateY(-33.3333%);animation-timing-function:cubic-bezier(.6,0,.3,1)}75%,83%{transform:translateY(-16.6667%);animation-timing-function:cubic-bezier(.6,0,.3,1)}94%,100%{transform:translateY(0)}}
+@keyframes ride{0%,7%{transform:translateY(-83.3333%);animation-timing-function:cubic-bezier(.6,0,.35,1)}16.3%{transform:translateY(-66.4967%)}17.2%{transform:translateY(-66.7167%)}18%,26%{transform:translateY(-66.6667%);animation-timing-function:cubic-bezier(.6,0,.35,1)}35.3%{transform:translateY(-49.83%)}36.2%{transform:translateY(-50.05%)}37%,45%{transform:translateY(-50%);animation-timing-function:cubic-bezier(.6,0,.35,1)}54.3%{transform:translateY(-33.1633%)}55.2%{transform:translateY(-33.3833%)}56%,64%{transform:translateY(-33.3333%);animation-timing-function:cubic-bezier(.6,0,.35,1)}73.3%{transform:translateY(-16.4967%)}74.2%{transform:translateY(-16.7167%)}75%,83%{transform:translateY(-16.6667%);animation-timing-function:cubic-bezier(.6,0,.35,1)}92.3%{transform:translateY(0.17%)}93.2%{transform:translateY(-0.05%)}94%,100%{transform:translateY(0)}}
 
 section.s{padding:clamp(80px,11vw,170px) var(--gut)}
 /* 刷牙兩分鐘 */
+.mw{position:relative;width:min(100%,78vh);margin:auto}.brush{position:relative}.brush>div{position:relative;z-index:1}.mouth{position:relative}.g3m .tooth{opacity:0}
 .brush{display:grid;grid-template-columns:6fr 5fr;gap:clamp(30px,6vw,100px);align-items:center;background:var(--paper)}
-.mouth{width:min(100%,78vh);margin:auto}
+.mouth{width:100%}
 .mouth .tooth{fill:#E4E2D4;stroke:#B9BBAA;stroke-width:1.5;transition:fill .5s}.mouth .tooth.on{fill:var(--glow);stroke:#B8660F}
 .mouth text{font-family:var(--round);text-anchor:middle;fill:var(--ink)}
 .brush p{margin:16px 0 26px;max-width:24em}
@@ -100,10 +128,10 @@ footer small{font-size:14px;color:#BBD0C7;line-height:1.8}footer :focus-visible{
 @media(max-width:900px){
  .hero{grid-template-columns:1fr;padding-top:90px;gap:26px;align-content:space-between}.hero .t{align-self:start;padding:0}h1{font-size:clamp(46px,13.4vw,84px)}.hero p{font-size:17px;margin:12px 0 14px}
  .house{justify-self:center;width:calc(100% + 20px);margin:0 -10px}.grid{gap:4px}.grid .h{padding-right:0}.face{padding-inline:9px}.grid .h{font-size:13px}.grid .d{font-size:15px}.win{aspect-ratio:5/6}
- .fl{grid-template-columns:1fr;align-content:end;padding:84px 92px 34px 20px;gap:18px}.fl .pic{height:36vh;order:-1}.fl p{font-size:17px;margin-top:8px}
+ .fl{--sl:28px;grid-template-columns:1fr;align-content:end;padding:84px 92px 54px 20px;gap:18px}.leaf i{height:26vh;top:12vh}.gate{box-shadow:inset 0 0 0 8px #23564A,inset 0 0 0 9px #4B8A77,inset 0 0 0 10px #143A31}.gate i{inset-inline:10px}.gate.a::after{right:16px}.gate.z::after{left:16px}.fl .pic{height:36vh;order:-1}.fl p{font-size:17px;margin-top:8px}
  .panel{right:12px;width:62px;padding:6px}.led{height:50px}.led span{height:50px;line-height:50px}
  .brush,.book{grid-template-columns:1fr}footer dl{grid-template-columns:1fr}
 }
 /* 減少動態，或瀏覽器不支援：樓層一層層往下排，不用電梯 */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lift,.cab,.shaft{height:auto;position:static;transform:none}.shaft{display:flex;flex-direction:column-reverse}.fl{height:auto;min-height:80vh}.panel{display:none}.win{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lift,.cab,.shaft{height:auto;position:static;transform:none}.shaft{display:flex;flex-direction:column-reverse}.fl{height:auto;min-height:80vh}.panel{display:none}.win,.gl,.gl2{transition:none}}
 @supports not (animation-timeline:view()){.lift,.cab,.shaft{height:auto;position:static;transform:none}.shaft{display:flex;flex-direction:column-reverse}.fl{height:auto;min-height:80vh}.panel{display:none}}
