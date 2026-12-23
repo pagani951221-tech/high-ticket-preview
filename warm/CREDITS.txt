@@ -1,10 +1,4 @@
-Unsplash License
-chair: https://images.unsplash.com/photo-1598256989800-fe5f95da9787
-room: https://images.unsplash.com/photo-1629909615184-74f495363b67
-consult: https://images.unsplash.com/photo-1606811841689-23dfddce3e95
-aligner: https://images.unsplash.com/photo-1609840114035-3c981b782dfe
-xray: https://images.unsplash.com/photo-1588776814546-1ffcf47267a5
-brush: https://images.unsplash.com/photo-1607613009820-a29f7bb81c04
-hall: https://images.unsplash.com/photo-1445527815219-ecbfec67492e
 標題字體：悠哉字體 Yozai（LXGW，SIL Open Font License 1.1），依授權改名為 Warmhouse Hand 並只保留本頁用到的字；授權全文見 fonts/OFL.txt。
-立體模型：自製（three.js，MIT）。燈光：Poly Haven（CC0）white_studio_05，經調色壓縮。
+樓房、牙齒模型、牙刷的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用。
+材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
+捲動平滑：Lenis（MIT）

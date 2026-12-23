@@ -1,9 +1,10 @@
-Unsplash License
-living: https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+平面圖、房子模型和五個房間的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用
+材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
+服務項目的照片：Unsplash 免費授權（Unsplash License）
 dining: https://images.unsplash.com/photo-1617806118233-18e1de247200
-kitchen: https://images.unsplash.com/photo-1600585152220-90363fe7e115
-bedroom: https://images.unsplash.com/photo-1615874959474-d609969a20ed
 bath: https://images.unsplash.com/photo-1552321554-5fefe8c9ef14
 office: https://images.unsplash.com/photo-1586023492125-27b2c045efd7
 old: https://images.unsplash.com/photo-1616046229478-9901c5536a45
-立體模型：自製（three.js，MIT）。材質與燈光：Poly Haven（CC0）oak_veneer_01、poly_wool_herringbone、photo_studio_loft_hall，經調色壓縮。
+小坪數案例的四張線稿：自製
+捲動：Lenis 1.3.32（MIT）
+字型：Noto Sans TC、Archivo（SIL OFL，Google Fonts）
