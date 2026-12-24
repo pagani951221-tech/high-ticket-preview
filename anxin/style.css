@@ -86,5 +86,6 @@ footer small{font-size:14px;line-height:1.8;color:var(--soft)}
 li,dd,figcaption,p{text-wrap-style:pretty}
 
 /* 立體版、照片版的切換條 */
+@view-transition{navigation:auto}
 .swb{display:flex;align-items:center;gap:4px;height:44px;padding:0 var(--gut);background:#1C1E1C;color:#C9CCC6;font:500 14px/1.5 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em}.swb span{padding-right:10px}nav.swb a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;line-height:1.5;text-decoration:none}.swb a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.swb :focus-visible{outline-color:#fff;outline-offset:-4px}
 .swb+header{position:sticky;inset:auto;top:0;margin-bottom:-76px}
