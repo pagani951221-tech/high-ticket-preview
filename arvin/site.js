@@ -38,11 +38,3 @@ const ROOMS=[["客廳", 112, "客廳靠窗，沙發背後留一條走道，從�
   // 快捲到才載：先載每 4 格一張，再補齊，最後載房間影片
   let nr=false;const get=i=>new Promise(r=>{const m=new Image();m.onload=()=>{I[i]=m;paint();r()};m.onerror=r;m.src=`m/t/${SM?'s':''}${i}.webp`});
   near(box,async()=>{nr=true;const L=Array.from({length:N},(_,i)=>i),Q=[112,...L.filter(i=>i%4==0&&i!=112),...L.filter(i=>i%4)],w=async()=>{while(Q.length)await get(Q.shift())};await get(Q.shift());await Promise.all(Array.from({length:6},w));for(const V of VS){load(V);await ready(V)}},'1200px');ui()}
-
-// 丈量
-let text='';
-function ask(){const n=+$('#ping').value,v=q=>[...document.querySelectorAll(q+':checked')].map(x=>x.value);$('#n').textContent=n;
-  const c=Math.ceil(Math.sqrt(n*1.5));$('#mat').style.gridTemplateColumns=`repeat(${c},1fr)`;$('#mat').style.width=`min(100%,${c*52}px)`;$('#mat').innerHTML='<i></i>'.repeat(n);
-  const w=v('[name=w]');text=`您好，想預約丈量。\n空間：${v('[name=t]')}，約 ${n} 坪（${Math.round(n*3.3058)} 平方公尺）\n狀況：${v('[name=h]')}${w.length?`\n想先解決：${w.join('、')}`:''}\n請問什麼時候方便？謝謝！`;$('#slip').textContent=text}
-$('#ping').addEventListener('input',ask);$('#f').addEventListener('change',ask);ask();
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('#ok').textContent='已複製，到 LINE 貼上就可以。'}catch{getSelection().selectAllChildren($('#slip'));$('#ok').textContent='請按住已選取的文字複製。'}});
