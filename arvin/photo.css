@@ -8,7 +8,14 @@
 .scene img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% var(--y,30%);color:transparent}
 /* multiply：牆的明暗和油漆的紋路會透過字，看起來像漆在牆上 */
 .ink{position:absolute;font-weight:900;line-height:1.08;letter-spacing:0;white-space:nowrap;color:var(--k);mix-blend-mode:multiply}.ink span{display:inline-block}
-.hero{--w1:#C9D3D3;--w2:#DDE4E8;--k:#1F5360;--y:22%}.hero .ink{left:50%;transform:translateX(-50%);top:calc(56px + 3cqh);font-size:min(8.8cqw,20cqh)}
+.hero{--w1:#C9D3D3;--w2:#DDE4E8;--k:#1D3FC4;--y:22%}.hero .ink{right:7cqw;top:calc(56px + 8cqh);font-size:min(19.4cqw,46cqh);line-height:1}
+/* 店名在牆上，植物、乾燥花、落地燈在店名前面：同一張照片去掉牆，疊在字上面 */
+.hero .fg{filter:url(#cut)}
+/* 燈罩裡面的反光太亮會被當成牆，補一塊原本的照片；框要跟照片一樣大（3:2），位置才對得準 */
+.hero .lamp-in{--iw:max(100cqw,150vh);--iw:max(100cqw,150svh);filter:none;inset:auto;left:calc((100cqw - var(--iw))/2);top:calc((100% - var(--iw)/1.5)*.22);width:var(--iw);height:calc(var(--iw)/1.5);clip-path:polygon(82.12% 39.19%,82.57% 39.08%,83.96% 36.27%,85.76% 38.2%,84.79% 40.02%,84.24% 41.48%,84.48% 43.67%,83.75% 46.79%,79.17% 42%,80.38% 40.12%)}
+.wall>.hero .ink{animation:rise 1.2s .15s var(--out) both}@keyframes rise{from{opacity:0;translate:0 22%}}
+/* 第一間牆上已經有大店名，左上角的先收起來 */
+.brand{transition:opacity .3s,visibility .3s}body:has(.wall>.hero.on) .brand{opacity:0;visibility:hidden}
 .home{--w1:#DBDDD6;--w2:#DCDFD9;--k:#5A2F14;--y:0%}.home .ink{left:var(--gut);top:calc(56px + 1cqh);font-size:min(22cqw,36cqh)}
 .work{--w1:#46525F;--w2:#3F4A56;--k:#F3EEE4;--y:42%}.work .ink{mix-blend-mode:normal;left:var(--gut);top:17cqh;font-size:min(17cqw,28cqh)}
 .old{--w1:#86B6CE;--w2:#A9CBDB;--k:#17587F;--y:0%}.old .ink{right:9cqw;top:calc(56px + 1cqh);font-size:min(20cqw,34cqh)}
@@ -22,6 +29,7 @@
 .say{position:relative;flex:1;height:100%}.say>*{position:absolute;inset:0;display:flex;align-items:center;gap:28px;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s}
 .say>.on{opacity:1;transform:none;transition:opacity .45s .3s var(--out),transform .6s .3s var(--out)}
 .say h2{font-size:clamp(26px,2.4vw,38px);white-space:nowrap}.say p{font-size:18px;font-weight:500;line-height:1.6}
+.say strong{font-size:clamp(30px,2.7vw,42px);font-weight:900;line-height:1.2;margin-right:18px}.say p b{font-size:22px}.say p span{display:block}
 .rooms{display:flex;gap:6px}.rooms button{min-width:92px;min-height:54px;padding:0 20px;border:0;background:var(--bg);font-weight:700;font-size:18px;cursor:pointer;transition:background-color 150ms,color 150ms}
 .rooms button[aria-pressed=true]{background:var(--ink);color:#fff}@media(hover:hover){.rooms button[aria-pressed=false]:hover{background:var(--blue-l)}}
 
@@ -51,7 +59,7 @@
 .fill form{display:grid;grid-template-columns:1fr 1fr;gap:12px clamp(36px,6vw,110px);max-width:1200px}.fill fieldset{grid-column:1;margin-bottom:18px}.fill form{grid-template-rows:auto auto 1fr}.fill .slip{min-height:190px;grid-area:1/2/3/3;align-self:start}.fill .act{grid-area:3/2;align-self:start;margin-top:0}.fill .ok{grid-area:4/2}
 
 /* 手機橫放：踢腳板變矮，照片多留一點 */
-@media(max-height:500px) and (min-aspect-ratio:1/1){:root{--bh:68px}.rooms button{min-height:46px;font-size:16px}.say h2{font-size:22px}.say p{font-size:16px}.say>*{gap:16px}.flat{--y:42%}.size{min-height:0}.how{padding:16px 28px 10px var(--gut)}.how .big{margin-top:0;font-size:72px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){:root{--bh:68px}.rooms button{min-height:46px;font-size:16px}.say h2{font-size:22px}.say p{font-size:15px;line-height:1.45}.say strong{font-size:23px;margin-right:12px}.say p b{font-size:17px}.say>*{gap:16px}.flat{--y:42%}.size{min-height:0}.how{padding:16px 28px 10px var(--gut)}.how .big{margin-top:0;font-size:72px}}
 @media(max-width:1100px){.plan figcaption{grid-template-columns:1fr}.plan .btn{grid-area:auto;justify-self:start;margin-top:12px}}
 @media(max-width:600px),(max-aspect-ratio:1/1){
 :root{--bh:176px}
@@ -60,10 +68,11 @@
 .rooms{display:grid;grid-template-columns:repeat(4,1fr)}.rooms button{min-width:0;min-height:50px;padding:0}
 /* 直的畫面：照片貼在下面，上緣淡進牆的顏色，牆就變高了，字有地方放 */
 .scene img{--w:max(100cqw,var(--p)*1.5cqh);inset:auto auto 60px max(var(--x,0px),100cqw - var(--w));width:var(--w);height:calc(var(--p)*1cqh);object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
-.hero .ink{top:calc(56px + 3.5cqh);left:var(--gut);transform:none;font-size:min(17.4cqw,15cqh)}.hero .ink span{display:block}.hero{--p:64;--x:-34cqw}
+.hero .ink{right:auto;left:var(--gut);top:calc(56px + 1cqh);font-size:min(42cqw,24cqh);line-height:1.02}.hero .ink span{display:block}.hero{--p:72;--x:-40cqw}
+.hero .lamp-in{--iw:calc(var(--p)*1.5cqh);inset:auto auto 60px max(var(--x),100cqw - var(--iw));-webkit-mask-image:none;mask-image:none}.say strong{display:block;font-size:30px;margin:0}.say p b{font-size:19px}.say .on p{line-height:1.45}
 .home .ink,.flat .ink{left:var(--gut);font-size:min(41cqw,27cqh)}.home{--p:62}.flat{--p:60}
 /* 這兩張本來就有整面牆，照片直接放滿 */
 .work,.old{--p:100}.work img,.old img{bottom:0;-webkit-mask-image:none;mask-image:none}.work .ink{top:18.5cqh;font-size:min(36cqw,22cqh)}.old{--x:-24cqw}.old .ink{right:var(--gut);top:calc(56px + 1cqh);font-size:min(32cqw,20cqh)}
 .plan{gap:10px;padding:10px;margin-inline:calc(var(--gut)*-1)}.plan figure{grid-column:1/-1}.pic{min-height:0;flex:none;aspect-ratio:1/.86}.r3 .pic{aspect-ratio:1/1.1}.plan figcaption{padding:20px 20px 24px}
 .size{height:auto;min-height:0;scroll-margin-top:0}.view{position:relative;height:62vw}.how{position:static;width:auto;padding:36px var(--gut) 0}.fill{padding-top:40px!important}.fill form{display:block}.fill .act{margin-top:16px}}
-@media(prefers-reduced-motion:reduce){.view img{transition:none}}
+@media(prefers-reduced-motion:reduce){.view img{transition:none}.wall>.hero .ink{animation:none}}
