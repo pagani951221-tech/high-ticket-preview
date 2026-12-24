@@ -3,3 +3,10 @@
 熱氣、日曆：自製（WebGL、Canvas）
 捲動：Lenis 1.3.32（MIT）
 字型：LXGW WenKai TC、Noto Sans TC（SIL OFL，Google Fonts）
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+白色的碗裝著熱湯，湯匙舀起青菜和紅蘿蔔: https://images.unsplash.com/photo-1469307517101-0b99d8fb0c33
+木砧板上有幾塊老薑，旁邊一杯熱茶: https://images.unsplash.com/photo-1682530016907-7cb3ad54338e
+一整碗深紅色的乾紅棗: https://images.unsplash.com/photo-1537203374277-c6cf7cebea4a
+鋪滿整個畫面的米粒: https://images.unsplash.com/photo-1586201375761-83865001e31c
+白碗裡的湯麵放滿青菜和肉，碗上擱著一雙筷子: https://images.unsplash.com/photo-1583835746434-cf1534674b41

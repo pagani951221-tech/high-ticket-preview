@@ -20,7 +20,7 @@ header nav a:last-child{background:var(--pine);color:#fff;font-weight:700}
 
 
 /* 首屏：樓房影片靠右，左邊接同一個底色；窗戶上疊透明按鈕 */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;background:#E3E3DF;overflow:clip}
+.hero{position:relative;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:600px;max-height:1100px;background:#E3E3DF;overflow:clip}
 .hero .t{position:relative;z-index:2;width:min(36vw,560px);padding-left:var(--gut);height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}.hero .t>*{pointer-events:auto}
 h1{font-size:clamp(46px,5.9vw,104px);line-height:1.16}
 .hero p{max-width:21em;font-size:18px;margin:22px 0 22px}
@@ -92,3 +92,7 @@ footer small{font-size:14px;color:#BBD0C7;line-height:1.8}footer :focus-visible{
 p,.d{text-wrap:pretty}
 
 li,dd,figcaption{text-wrap-style:pretty}
+
+/* 立體版、照片版的切換條 */
+.swb{display:flex;align-items:center;gap:4px;height:44px;padding:0 var(--gut);background:#1C1E1C;color:#C9CCC6;font:500 14px/1.5 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em}.swb span{padding-right:10px}nav.swb a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;line-height:1.5;text-decoration:none}.swb a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.swb :focus-visible{outline-color:#fff;outline-offset:-4px}
+.swb+header{position:sticky;inset:auto;top:12px;margin:12px var(--gut) -64px}

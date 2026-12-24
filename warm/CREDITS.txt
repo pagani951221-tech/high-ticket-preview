@@ -2,3 +2,10 @@
 樓房、牙齒模型、牙刷的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用。
 材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
 捲動平滑：Lenis（MIT）
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+診間裡一張橘色的診療椅，旁邊有燈和螢幕: https://images.unsplash.com/photo-1598256989800-fe5f95da9787
+剖開的牙床模型，中間那一顆是鎖著螺絲的植牙: https://images.unsplash.com/photo-1777444270707-850bfe730c10
+裝了矯正器的牙齒模型: https://images.unsplash.com/photo-1619987614890-4797e713fb03
+牙齒模型上兩顆剛做好、還透著光的門牙: https://images.unsplash.com/photo-1694345238872-323e773afc11
+杯子裡插著三支竹子牙刷: https://images.unsplash.com/photo-1589365252845-092198ba5334

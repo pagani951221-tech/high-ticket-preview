@@ -1,0 +1,47 @@
+:root{--bg:#E6ECE3;--ink:#202B25;--key:#A8341B;--chip:#fff;--b2:#fff;--sans:"Noto Sans TC",system-ui,sans-serif;--head:"LXGW WenKai TC","Noto Sans TC",serif;--hw:700;--r:99px;--g:clamp(20px,4.4vw,72px)}
+h2{font-size:clamp(40px,4.8vw,78px)}.brand i{font-style:normal}
+.show{--bh:150px}
+.ink{font:700 13cqw/1.04 var(--head)}
+/* 店名寫在桌面上，碗的下面 */
+.s0{--w:#BAB7B7}.s0 .ink{left:0;right:0;text-align:center;bottom:calc(100px + 1cqh);font-size:min(13cqw,27cqh);color:var(--ink)}
+.s1{--w:#A8AAA7}.s1 .ink{right:var(--g);top:calc(74px + .5cqh);font-size:min(12.6cqw,25cqh);color:var(--ink)}
+.s2{--w:#5B1210;--sh:linear-gradient(#2a050500,#2a050594 40%)}.s2 .ink{left:var(--g);bottom:calc(60px + 3cqh);font-size:min(27cqw,56cqh)}
+.s3{--w:#D3C7B0;--sh:linear-gradient(#fff8ea3d,#fff8ea3d)}.s3 .ink{left:0;right:0;text-align:center;top:calc(50% - 6px);transform:translateY(-50%);font-size:min(46cqw,84cqh);color:#8E2712}
+/* 換場：三十張日曆紙 */
+.sh{position:absolute;transform-origin:50% 0;background:#FBF8F0;box-shadow:inset 0 0 0 1px #DAD3C1;color:var(--ink);font-family:var(--head);font-weight:700;text-align:center;will-change:transform}.sh.r{background:var(--key);color:#fff}
+/* 三個小盅：選到的掀開蓋子 */
+.base{display:grid;grid-template-columns:1fr auto;gap:4vw;align-items:center;padding:0 var(--g);background:var(--bg);color:var(--ink)}
+.say{position:relative;height:72px}.say>*{inset:0;display:grid;align-content:center}.say p{font-size:20px;font-weight:500;line-height:1.7}.say p span,footer h2 span{display:inline-block}
+.cups{display:flex;gap:clamp(20px,3.4vw,56px)}.cups button{display:grid;justify-items:center;gap:6px;min-width:92px;padding:0;border:0;background:none;font:700 24px/1.3 var(--head);cursor:pointer}
+.cups i{position:relative;width:88px;height:88px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #9DBBA9}.cups img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:50%;object-fit:cover}
+.cups i::after{--a:#E3EEE6;--b:#7FA38F;--c:#B4CEBF;content:"";position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle closest-side,var(--a) 0 20%,var(--b) 21% 24%,var(--c) 25% 62%,var(--b) 63% 65%,var(--c) 66% 94%,var(--b) 95% 99%,#0000 100%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.cups [aria-pressed=true] i::after{--a:#D9735C;--b:#7A1F0E;--c:#A8341B;transform:translate(42%,-42%)}.cups span{border-bottom:4px solid #0000;transition:border-color .3s}.cups [aria-pressed=true] span{color:var(--key);border-color:var(--key)}
+@media(hover:hover){.cups button:not([aria-pressed=true]):hover i::after{transform:translate(12%,-12%)}}
+/* 排送餐日 */
+.plan{display:grid;grid-template-columns:36vw 1fr;background:#F5F7F1}.plan form{padding:clamp(80px,8vw,130px) 3.6vw clamp(60px,6vw,100px) var(--g)}.plan label[for]{display:block;margin:34px 0 8px;font-weight:700}
+input[type=date]{width:100%;max-width:360px;height:60px;margin-bottom:26px;padding:0 18px;border:2px solid var(--ink);border-radius:0;background:#fff;font-size:20px;font-weight:700}
+.plan{--chip:#E6ECE3}.month{padding:clamp(80px,8vw,130px) var(--g) clamp(60px,6vw,100px) 3.6vw;background:#E5C27B}
+.when{font:700 clamp(38px,3.7vw,62px)/1.2 var(--head);margin-bottom:clamp(20px,2.4vw,40px)}.when em{font-style:normal;color:#8E2712}.when span{display:inline-block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cal small{padding-bottom:6px;font-size:16px;font-weight:700;text-align:center}
+.cal div{position:relative;display:grid;place-content:center;aspect-ratio:1/.64;background:#FBF8F0;font:700 clamp(24px,2.9vw,46px)/1 var(--head);transform-origin:50% 0;animation:flap .42s calc(var(--i)*22ms) cubic-bezier(.2,.75,.3,1) both}.cal div.n{background:none;animation:none}.cal div.f{background:var(--key);color:#fff}.cal div.z{box-shadow:inset 0 0 0 4px var(--key)}
+.cal div:has(span){padding-top:.36em}.cal div span{position:absolute;left:8px;top:7px;font:700 14px/1 var(--sans)}
+@keyframes flap{from{transform:perspective(600px) rotateX(90deg)}}
+/* 五件事 */
+.ask{display:grid;grid-template-columns:1fr 42vw}.ask>img{position:sticky;top:0;width:100%;height:100svh;object-fit:cover;object-position:56% 50%}.ask>div{padding:clamp(80px,8vw,130px) 5vw clamp(60px,6vw,100px) var(--g)}
+.al{margin-top:22px;max-width:22em;font:700 clamp(22px,1.9vw,28px)/1.6 var(--head);color:var(--key)}.ask form{margin:34px 0 30px}.ask ul{margin-top:12px}
+.ask li label{display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:center;min-height:68px;border-bottom:1px solid #B9C7BA;font:700 clamp(22px,1.9vw,28px)/1.4 var(--head);cursor:pointer}
+.ask li input{appearance:none;display:grid;place-items:center;width:40px;height:40px;margin:0;border:2px solid var(--ink);background:#fff;cursor:pointer;transition:background-color .15s,border-color .15s}.ask li input:checked{background:var(--key);border-color:var(--key)}.ask li input:checked::after{content:"";width:17px;height:9px;border:solid #fff;border-width:0 0 4px 4px;transform:translateY(-3px) rotate(-45deg)}
+.ask .slip{padding:clamp(22px,2.4vw,36px);background:#FFFDF6;font-size:18px;line-height:1.85}
+footer{background:var(--ink);color:#E6ECE3;padding:clamp(70px,8vw,120px) var(--g) 36px}
+@media(max-width:700px),(max-aspect-ratio:1/1){.brand i{display:none}.show{--bh:204px}.base{display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:center;gap:4px}.say{height:62px}.say p{font-size:18px;line-height:1.65}
+.cups{justify-content:space-around;gap:0}.cups button{gap:2px;font-size:22px}.cups i{width:78px;height:78px}.cups [aria-pressed=true] i::after{transform:translate(37%,-42%)}
+.ink span{display:block}
+.s0 img{inset:0 0 auto;height:62cqh;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}.s0 .ink{font-size:min(17.5cqw,15.5cqh);bottom:calc(100px + 8px)}.s0 .ink span+span{font-size:1.333em}
+.s1 img{inset:auto 0 0;height:76cqh;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}.s1 .ink{right:auto;left:var(--g);top:calc(66px + .5cqh);font-size:min(38cqw,30cqh)}
+.s2 .ink{left:0;right:0;text-align:center;font-size:45cqw;bottom:calc(60px + 4cqh)}.s3 .ink{font-size:88cqw}
+.plan{grid-template-columns:1fr}.plan form{padding:64px var(--g) 36px}.month{padding:40px var(--g) 52px}.cal{gap:2px;margin:0 -10px}.cal div{aspect-ratio:1/1.06}.cal div span{left:0;right:0;top:5px;text-align:center}
+.ask{grid-template-columns:1fr}.ask>img{position:static;order:-1;height:78vw}.ask>div{padding:52px var(--g) 60px}}
+@media(min-width:701px) and (max-aspect-ratio:1/1){.brand i{display:inline}.show{--bh:226px}.cups i{width:96px;height:96px}.cal{margin:0}.cal div{aspect-ratio:1/.8;font-size:44px}.cal div span{left:8px;right:auto;top:8px}.when{font-size:60px}.s2 .ink{font-size:42cqw}.s3 .ink{font-size:80cqw}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.show{--bh:92px}.say{height:60px}.say p{font-size:16px;line-height:1.6}.cups{gap:34px}.cups button{grid-auto-flow:column;align-items:center;gap:10px;min-width:0;font-size:20px}.cups i{width:62px;height:62px}.cups img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+/* 名字在小盅右邊，蓋子往左上掀才不會擋到 */
+.cups [aria-pressed=true] i::after{transform:translate(-30%,-42%)}.s1 img{object-position:50% 36%}.s1 .ink{top:66px;font-size:23cqh}.s3 .ink{top:calc(50% + 2px);font-size:66cqh}}
