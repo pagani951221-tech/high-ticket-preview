@@ -13,7 +13,6 @@ a{color:inherit}img,svg{display:block;max-width:100%}button,input{font:inherit;c
 /* 最上面換版本的那一條；換頁時整頁淡入淡出 */
 .swb{display:flex;align-items:center;gap:4px;height:44px;padding:0 var(--gut);background:#1C1E1C;color:#C9CCC6;font-size:14px;font-weight:500;letter-spacing:.04em}
 .swb span{padding-right:10px}.swb a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none}.swb a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.swb :focus-visible{outline-color:#fff;outline-offset:-4px}
-@view-transition{navigation:auto}
 header{position:sticky;top:0;height:56px;margin-bottom:-56px;z-index:20;display:flex;justify-content:space-between;pointer-events:none}
 header>*{pointer-events:auto;background:var(--paper)}
 .brand{font-weight:900;font-size:19px;line-height:56px;padding:0 24px 0 var(--gut);text-decoration:none}
