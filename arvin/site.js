@@ -7,7 +7,7 @@ sb.forEach((b,i)=>{const on=()=>{sb.forEach((x,j)=>x.setAttribute('aria-pressed'
 
 // 四段小模型：捲到就播一次，停在最後一格；點一下再看一次
 document.querySelectorAll('.cs').forEach((b,i)=>{const v=clip('m/x'+(i+1));v.setAttribute('aria-hidden','true');b.append(v);near(b,()=>load(v));let done=RM;if(RM)v.addEventListener('loadedmetadata',()=>{v.currentTime=1e3},{once:true});
-  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!done){done=true;play(v)}else if(!e.isIntersecting&&!v.paused){v.pause();done=false}},{threshold:.6}).observe(b);b.addEventListener('click',()=>{load(v);v.currentTime=0;play(v)})});
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!done){done=true;load(v);play(v)}else if(!e.isIntersecting&&!v.paused){v.pause();done=false}},{threshold:.6}).observe(b);b.addEventListener('click',()=>{load(v);v.currentTime=0;play(v)})});
 
 // 轉盤：m/t/ 是繞房子一圈的 120 張圖，一張 3 度；w1–w5 是走進五個房間，前 1 秒走進去，後 1 秒倒著走出來
 const ROOMS=[["客廳", 112, "客廳靠窗，沙發背後留一條走道，從玄關進來不用繞。"],
