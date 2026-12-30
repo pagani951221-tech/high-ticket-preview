@@ -51,7 +51,7 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 
 
 // 四扇窗：捲到就輪流播一次，停在最後一格；點一下（或滑鼠移上去）重播
-$$('.arch').forEach((b,i)=>{const v=clip('m/w'+(i+1));v.setAttribute('aria-hidden','true');b.append(v);let go=false;near(b,()=>load(v));const again=()=>{if(RM||!go||!(v.ended||v.currentTime>1.2))return;v.currentTime=0;play(v)};
+$$('.arch').forEach((b,i)=>{const v=clip('m/w'+(i+1));v.setAttribute('aria-hidden','true');b.append(v);let go=false;near(b,()=>film.classList.contains('end')?load(v):V.addEventListener('ended',()=>load(v),{once:true}));const again=()=>{if(RM||!go||!(v.ended||v.currentTime>1.2))return;v.currentTime=0;play(v)};
   const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();load(v);if(RM){const f=()=>v.currentTime=1e3;v.readyState?f():v.addEventListener('loadedmetadata',f,{once:true});return}setTimeout(()=>{go=true;play(v)},innerWidth>1100?i*380:0)},{threshold:.35});o.observe(b);
   b.addEventListener('click',()=>{if(RM)return;go=true;load(v);v.currentTime=0;play(v)});b.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&again())});
 

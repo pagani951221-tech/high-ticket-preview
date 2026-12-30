@@ -89,6 +89,13 @@ footer small{font-size:14px;color:#BBD0C7;line-height:1.8}footer :focus-visible{
 
 @media(max-width:700px){#sd{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#sd label{padding:0;justify-content:center}}
 
+/* 傍晚：天色接著影片左邊的藍，字改淺色 */
+.hero{background:linear-gradient(#395265,#455B6C 25%,#4C6070 50%,#4D6271 75%,#4F6473);color:#fff}
+.hero .btn.w,.tip{color:var(--ink)}
+@media(max-width:1100px){.hero{background:#395265}}
+/* 影片變深色，往內縮一點，白框外圍才不會透出一圈黑邊 */
+.arch{background:#FFFDF6}.arch video{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:inherit}
+
 p,.d{text-wrap:pretty}
 
 li,dd,figcaption{text-wrap-style:pretty}
