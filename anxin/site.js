@@ -16,15 +16,15 @@ void main(){vec2 q=(gl_FragCoord.xy-p.xy)/p.z;float y=q.y,s=t*.54;
   new ResizeObserver(fit).observe(box);fit();seen(box,v=>{on=v;run()});return v=>{to=v;run()}})();
 
 // 首屏：往右拉掀開鍋蓋，往左拉蓋回去。影片前半段是掀開，後半段是同一段倒著放
-{const box=$('#mv'),btn=$('#tg'),V=clip('m/h'),T=2.5;box.append(V);load(V);let open=false,goal=null,drag=null,raf=0,want=0;
-  const u=()=>{const t=V.currentTime;return clamp((t<=T?t:2*T-t)/T)},label=()=>btn.textContent=open?'蓋上鍋蓋':'掀開鍋蓋',air=()=>fog(clamp((u()-.16)/.5));
+{const box=$('#mv'),btn=$('#tg'),V=clip('m/h'),T=2.5;box.append(V);load(V);const S=scrub(V,'m/h-d');let open=false,goal=null,drag=null,raf=0,want=0;
+  const u=()=>{const t=S.t;return clamp((t<=T?t:2*T-t)/T)},label=()=>btn.textContent=open?'蓋上鍋蓋':'掀開鍋蓋',air=()=>fog(clamp((u()-.16)/.5));
   const tick=()=>{air();if(goal!=null&&V.currentTime>=goal-.02){V.pause();if(goal>=2*T-.03)V.currentTime=0;goal=null}raf=goal!=null||drag?requestAnimationFrame(tick):0},run=()=>{raf||(raf=requestAnimationFrame(tick))};
   const go=o=>{open=o;label();const k=u();if(RM){V.currentTime=o?T-.02:0;return}goal=o?T-.02:2*T-.02;const t=o?k*T:2*T-k*T;if(Math.abs(V.currentTime-t)>.03)V.currentTime=t;play(V);run()};
-  V.addEventListener('seeked',()=>{air();if(drag&&Math.abs(V.currentTime-want)>.03)V.currentTime=want});
+  V.addEventListener('seeked',air);
   box.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,u:u(),m:0};want=drag.u*(T-.02);V.pause();goal=null;if(e.pointerType=='mouse')box.setPointerCapture(e.pointerId);run()});
-  box.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));want=clamp(drag.u+d/(innerWidth*(SM?.6:.34)))*(T-.02);if(!V.seeking)V.currentTime=want});
+  box.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));want=clamp(drag.u+d/(innerWidth*(SM?.6:.34)))*(T-.02);S.to(want)});
   // 手指上下滑動捲頁面時瀏覽器會送 pointercancel，那不算點一下
-  const end=e=>{if(!drag)return;const m=drag.m,k=want/(T-.02);drag=null;go(m<6&&e.type=='pointerup'?!open:k>.5)};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);btn.addEventListener('click',()=>go(!open));
+  const end=e=>{if(!drag)return;const m=drag.m,k=want/(T-.02);drag=null;S.end();go(m<6&&e.type=='pointerup'?!open:k>.5)};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);btn.addEventListener('click',()=>go(!open));
   const st=()=>setTimeout(()=>go(true),RM?0:700);V.readyState>1?st():V.addEventListener('loadeddata',st,{once:true})}
 
 // 食材：捲到哪一樣，就倒那一樣
