@@ -23,6 +23,6 @@ function steps(sec,box,L,src,{loop=[],on}={}){
   box.addEventListener('click',()=>{if(k>=0&&!RM){V[k].currentTime=0;play(V[k])}});return V}
 // 拖的時候換成每一格都能直接跳的輕影片（src-d），放手換回原片
 const scrub=(V,src)=>{const D=clip(src,{poster:''});let want=null,on=false;D.style.visibility='hidden';D.setAttribute('aria-hidden','true');V.after(D);V.parentElement.addEventListener('pointerenter',()=>load(D),{once:true});
-  const show=v=>{on=v;D.style.visibility=v?'':'hidden'},go=()=>{if(want==null)return;const x=D.readyState>1?D:V;if(!x.seeking&&(x==D&&!on||Math.abs(x.currentTime-want)>.008))x.currentTime=want};
+  const show=v=>{on=v;D.style.visibility=v?'':'hidden'},go=()=>{if(want==null)return;const x=D.readyState>1?D:V;if(!x.seeking&&(x==D&&!on||Math.abs(x.currentTime-want)>.003))x.currentTime=want};
   D.addEventListener('seeked',()=>{if(want!=null)show(true);go()});V.addEventListener('seeked',()=>{if(want==null)show(false);else go()});
   return{get t(){return on?D.currentTime:V.currentTime},to(t){want=t;go()},end(){if(want!=null){V.currentTime=want;want=null}}}};
